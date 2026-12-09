@@ -1,4 +1,4 @@
-package library;
+package library_team;
 
 public class StudentMember  extends Member{
 	

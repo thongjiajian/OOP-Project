@@ -2,7 +2,7 @@ package library_reference;
 
 import java.util.Scanner;
 
-public class LibraryController {
+public class LibraryController_ref {
 
 	private final Scanner input;
 	private final Library library;

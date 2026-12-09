@@ -1,6 +1,6 @@
 package library_reference;
 
-public class Book {
+public class Book_ref {
 
 	//Attributes
 	private final String BookID; //bookid will nvr change
@@ -10,7 +10,7 @@ public class Book {
 	private boolean available; //determines whether a book can be borrowed or no
 	
 	//constructor
-	public Book(String BookID, String title, String author, String category) {
+	public Book_ref(String BookID, String title, String author, String category) {
 		if (BookID == null || BookID.isBlank()) {
 			throw new IllegalArgumentException("Book ID cannot be empty"); //avoid invalid information provided
 		}

@@ -1,6 +1,6 @@
 package library_reference;
 
-public abstract class Member { //abstract because got 2 types of members: student and staff
+public abstract class Member_ref { //abstract because got 2 types of members: student and staff
 
 	//Attributes
 	private final String memberId;
@@ -8,7 +8,7 @@ public abstract class Member { //abstract because got 2 types of members: studen
 	private String memberEmail;
 	
 	//Constructor
-	public Member(String memberId, String memberName, String memberEmail) {
+	public Member_ref(String memberId, String memberName, String memberEmail) {
 		if (memberId == null || memberId.isBlank()) {
 			throw new IllegalArgumentException("Member ID cannot be empty");
 		}

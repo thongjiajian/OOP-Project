@@ -1,4 +1,4 @@
-package library;
+package library_team;
 
 public class Librarian {
 
@@ -15,7 +15,7 @@ public class Librarian {
 
     // Add new book into library
     public void addBook(String bookId, String title, String author, String category) {
-        Book book = new Book(bookId, title, author, category);
+        Book_ref book = new Book_ref(bookId, title, author, category);
         library.addBook(book);
     }
 

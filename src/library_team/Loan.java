@@ -1,4 +1,4 @@
-package library;
+package library_team;
 
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
@@ -8,13 +8,13 @@ public class Loan {
     private LocalDate dueDate;
     private LocalDate borrowDate;
     private String loanID;
-    private Book book;
+    private Book_ref book;
     private LocalDate returnDate;
     private String memberID;
     public int loanDays;
     private static final double DaylyFine = 0.5;//fine per days for overdue books
 
-    public Loan(String l, Book b, String m, LocalDate bd,int ld) {
+    public Loan(String l, Book_ref b, String m, LocalDate bd,int ld) {
         memberID = m;
         loanID = l;
         book = b;
