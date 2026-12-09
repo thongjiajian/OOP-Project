@@ -1,4 +1,4 @@
-package library;
+package library_reference;
 
 public abstract class Member { //abstract because got 2 types of members: student and staff
 
