@@ -1,0 +1,49 @@
+package library;
+
+public class Librarian {
+
+    // Attribute
+    private final Library library;
+
+    // Constructor
+    public Librarian(Library library) {
+        if (library == null) {
+            throw new IllegalArgumentException("Library cannot be null");
+        }
+        this.library = library;
+    }
+
+    // Add new book into library
+    public void addBook(String bookId, String title, String author, String category) {
+        Book book = new Book(bookId, title, author, category);
+        library.addBook(book);
+    }
+
+    // Remove book by using book ID
+    public void removeBook(String bookId) {
+        if (bookId == null || bookId.isBlank()) {
+            throw new IllegalArgumentException("Book ID cannot be empty");
+        }
+
+        library.removeBook(bookId);
+    }
+
+    // Update book details
+    public void updateBook(String bookId, String title, String author, String category) {
+        library.updateBook(bookId, title, author, category);
+    }
+
+    // Register new student member
+    public void registerStudent(String memberId, String memberName, String memberEmail) {
+        StudentMember student = new StudentMember(memberId, memberName, memberEmail);
+
+        library.registerMember(student);
+    }
+
+    // Register new staff member
+    public void registerStaff(String memberId, String memberName, String memberEmail) {
+        StaffMember staff = new StaffMember(memberId, memberName, memberEmail);
+
+        library.registerMember(staff);
+    }
+}

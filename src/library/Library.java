@@ -1,0 +1,138 @@
+package library;
+
+import java.util.ArrayList;
+import java.time.LocalDate;
+
+public class Library {
+
+	// Attributes
+	private final ArrayList<Book> books;
+	private final ArrayList<Member> members;
+	private final ArrayList<Loan> loans;
+	
+	// Constructors
+	public Library() {
+		books = new ArrayList<Book>();
+		members = new ArrayList<Member>();
+		loans = new ArrayList<Loan>();
+	}
+	
+	// Add new book
+	public void addBook(Book book) { //Book is data type, book is name
+		if (searchBook(book.getBookID()) != null) {
+			System.out.println("Book ID already exists");
+		} else {
+			books.add(book); //books is ArrayList, book is object
+			System.out.println("Book added successfully");
+		}
+	}
+	
+	public Book searchBook(String bookId) {
+		for (Book book : books) { //for every Book object inside books ArrayList, temp refer to that object as book first
+			if (book.getBookID().equals(bookId)) {
+				return book;
+			}
+		}
+		return null; //no matching found
+	}
+	
+	public void removeBook(String bookId) {
+		Book book = searchBook(bookId);
+		
+		if (book == null) {
+			System.out.println("Book not found");
+		} else {
+			books.remove(book);
+			System.out.println("Book removed succcessfully");
+		}
+	}
+	
+	public void updateBook(String bookId, String title, String author, String category) {
+		Book book = searchBook(bookId);
+		
+		if (book == null) {
+			System.out.println("Book not found");
+		} else {
+			book.setTitle(title);
+			book.setAuthor(author);
+			book.setCategory(category);
+			
+			System.out.println("Book updated successfully");
+		}
+	}
+	
+	public void viewAllBooks() {
+		if (books.isEmpty()) {
+			System.out.println("No books available");
+		} else {
+			for (Book book : books) { //book is array, books is object
+				System.out.println(book);
+			}
+		}
+	}
+	
+	// Search for a member by ID
+	public Member searchMember(String memberId) {
+		for (Member member : members) { //member is array, members is object
+			if (member.getMemberID().equals(memberId)) {
+				return member;
+			}
+		}
+		return null;
+	}
+	
+	// Register a new member
+	public void registerMember (Member member) {
+		if (searchMember(member.getMemberID()) != null) {
+			System.out.println("Member ID already exists");
+		} else {
+			members.add(member);
+			System.out.println("Member registered successfully");
+		}
+	}
+	
+	// Remove an existing member
+	public void removeMember(String memberId) {
+		Member member = searchMember(memberId);
+		
+		if (member == null) {
+			System.out.println("Member not found");	
+		} else {
+			members.remove(member);
+			System.out.println("Member removed successfully");
+		}
+	}
+	
+	// Display all registered members
+	public void viewAllMembers() {
+		if (members.isEmpty()) {
+			System.out.println("No registered members");
+		} else {
+			for (Member member : members) {
+				System.out.println(member);
+			}
+		}
+	}
+	
+	// Search for a loan by its ID
+	public Loan searchLoan(String loanId) {
+		for (Loan loan : loans) {
+			if (loan.getLoanID().equals(loanId)) {
+				return loan;
+			}
+		}
+		return null;
+	}
+	
+	// Count a member's active loans
+	public int countActiveLoands(String memberId) {
+		int count = 0;
+		
+		for (Loan loan : loans) {
+			if (loan.getMemberID().equals(memberId) && !loan.isReturned()) {
+				count++;
+			}
+		}
+		return count;
+	}
+}
