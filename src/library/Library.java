@@ -135,4 +135,47 @@ public class Library {
 		}
 		return count;
 	}
+	
+	// Borrow a book
+	public void borrowBook(String loanId, String bookId, String memberId) {
+		// Search for the member and book
+		Member member = searchMember(memberId);
+		Book book = searchBook(bookId);
+		
+		// Search whether the member exists
+		if (member == null) {
+			System.out.println("Member not found");
+		
+		// Check whether the book exists
+		} else if (book == null) {
+			System.out.println("Book not found");
+			
+		// Check for duplicate loan ID
+		} else if (searchLoan(loanId) != null) {
+			System.out.println("Loan ID already exists");
+			
+		// Check borrowing limit
+		} else if (countActiveLoans(memberId) >= member.getBorrowingLimit()) {
+			System.out.println("Book is unavailable");
+		} else {
+			// Get today's date
+			LocalDate borrowDate = LocalDate.now(); //LocalDate.now() is retrieves today's date
+			
+			// Get the member's loan duration
+			int loanDays = member.getLoanDuration();
+			
+			// Create a Loan object
+			Loan loan = new Loan(loanId, book, memberId, borrowDate, loanDays);
+			
+			// Store the loan
+			loans.add(loan);
+			
+			// Mark the book as unavailable
+			book.setAvailable(false);
+			
+			// Display confirmation
+			System.out.println("Book borrowed successfully");
+			System.out.println("Due date: " + loan.getDueDate());
+		}
+	}
 }
