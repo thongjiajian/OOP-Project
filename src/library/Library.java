@@ -1,6 +1,8 @@
 package library;
 
 import java.util.ArrayList;
+import java.awt.print.Book;
+import java.lang.reflect.Member;
 import java.time.LocalDate;
 
 public class Library {
@@ -19,10 +21,16 @@ public class Library {
 	
 	// Add new book
 	public void addBook(Book book) { //Book is data type, book is name
-		if (searchBook(book.getBookID()) != null) {
+		// Check whether the Book object is valid
+		if (book == null) {
+			System.out.println("Invalid book");
+			
+		// Check whether the book ID already exists
+		} else if (searchBook(book.getBookID()) != null) {
 			System.out.println("Book ID already exists");
 		} else {
-			books.add(book); //books is ArrayList, book is object
+			// Store the book in the ArrayList
+			books.add(book);
 			System.out.println("Book added successfully");
 		}
 	}
@@ -41,9 +49,14 @@ public class Library {
 		
 		if (book == null) {
 			System.out.println("Book not found");
+			
+		// Check whether the book is currently borrowed
+		} else if (!book.isAvailable()) {
+			System.out.println("Cannot remove a borrowed book");
 		} else {
+			// Remove the book from the ArrayList
 			books.remove(book);
-			System.out.println("Book removed succcessfully");
+			System.out.println("Book removed successfully");
 		}
 	}
 	
@@ -83,9 +96,15 @@ public class Library {
 	
 	// Register a new member
 	public void registerMember (Member member) {
-		if (searchMember(member.getMemberID()) != null) {
+		// Check whether the Member object is valid
+		if (member == null) {
+			System.out.println("Invalid member");
+			
+		// Check whether the member ID already exists
+		} else if (searchMember(member.getMemberID()) != null) {
 			System.out.println("Member ID already exists");
 		} else {
+			// Store the member in the ArrayList
 			members.add(member);
 			System.out.println("Member registered successfully");
 		}
@@ -97,9 +116,13 @@ public class Library {
 		
 		if (member == null) {
 			System.out.println("Member not found");	
+			
+		// Check whether the member has active loans
+		} else if (countActiveLoans(memberId) > 0) {
+			System.out.println("Cannot remove member with active loans");
 		} else {
+			// Remove the member from the ArrayList
 			members.remove(member);
-			System.out.println("Member removed successfully");
 		}
 	}
 	
@@ -125,7 +148,7 @@ public class Library {
 	}
 	
 	// Count a member's active loans
-	public int countActiveLoands(String memberId) {
+	public int countActiveLoans(String memberId) {
 		int count = 0;
 		
 		for (Loan loan : loans) {
@@ -176,6 +199,49 @@ public class Library {
 			// Display confirmation
 			System.out.println("Book borrowed successfully");
 			System.out.println("Due date: " + loan.getDueDate());
+		}
+	}
+	
+	// Return a borrowed book
+	public void returnBook(String loanId) {
+		
+		// Search for the loan
+		Loan loan = searchLoan(loanId);
+		
+		// Check whether the loan exists
+		if (loan  == null) {
+			System.out.println("Loan not found");
+			
+		// Check whether the book is already returned
+		} else if (loan.isReturned()) {
+			System.out.println("Book already returned");
+		} else {
+			// Record the return date
+			loan.returnLoan(LocalDate.now());
+			
+			// Retrieve the Book object
+			Book book = loan.getBook();
+			
+			// Make the book available again
+			book.setAvailable(true);
+			
+			// Display confirmation and fine
+			System.out.println("Book returned successfully");
+			System.out.println("Fine: RM " + loan.getFine());
+		}
+	}
+	
+	// Display all loan records
+	public void viewAllLoans() {
+		// Check whether the ArrayList is empty
+		if (loans.isEmpty()) {
+			System.out.println("No loan records found");
+		} else {
+			// Display every loan record
+			for (Loan loan : loans) {
+				System.out.println(loan);
+				System.out.println("===========================");
+			}
 		}
 	}
 }
