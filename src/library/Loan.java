@@ -1,7 +1,6 @@
 package library;
 
 import java.time.LocalDate;
-import java.time.temporal.ChronoUnit;
 
 public class Loan {
     private double fine;
@@ -44,7 +43,6 @@ public class Loan {
 
     public String getMemberID() {
         return memberID;
-
     }
     public String getLoanID() {
         return loanID;
@@ -63,6 +61,9 @@ public class Loan {
     }
     public double getFine() {
         return fine;
+    }
+    public Book getBook() {
+    	return book;
     }
 
     public boolean isReturned() {
