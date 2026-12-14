@@ -1,5 +1,7 @@
 package library_team;
 
+import library.Member;
+
 public class StudentMember  extends Member{
 	
 	//constant for student borrowing rules

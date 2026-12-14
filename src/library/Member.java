@@ -1,4 +1,4 @@
-package library_team;
+package library;
 
 public abstract class Member {
     //Attributes
