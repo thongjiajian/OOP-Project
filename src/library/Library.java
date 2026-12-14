@@ -24,7 +24,7 @@ public class Library {
 			System.out.println("Invalid book");
 			
 		// Check whether the book ID already exists
-		} else if (searchBook(book.getBookID()) != null) {
+		} else if (searchBook(book.getBookId()) != null) {
 			System.out.println("Book ID already exists");
 		} else {
 			// Store the book in the ArrayList
@@ -35,7 +35,7 @@ public class Library {
 	
 	public Book searchBook(String bookId) {
 		for (Book book : books) { //for every Book object inside books ArrayList, temp refer to that object as book first
-			if (book.getBookID().equals(bookId)) {
+			if (book.getBookId().equals(bookId)) {
 				return book;
 			}
 		}

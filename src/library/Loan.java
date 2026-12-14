@@ -125,7 +125,7 @@ public class Loan {
         }
 
         return "Loan ID: " + loanID
-                + "\nBook ID: " + book.getBookID()
+                + "\nBook ID: " + book.getBookId()
                 + "\nBook Title: " + book.getTitle()
                 + "\nMember ID: " + memberID
                 + "\nBorrow Date: " + borrowDate
