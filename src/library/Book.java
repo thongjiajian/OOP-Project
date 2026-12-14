@@ -1,4 +1,4 @@
-package library_team;
+package library;
 
 import java.time.LocalDate;
 
