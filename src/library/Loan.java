@@ -1,6 +1,7 @@
 package library;
 
 import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
 
 public class Loan {
     private double fine;
@@ -13,33 +14,44 @@ public class Loan {
     public int loanDays;
     private static final double DaylyFine = 0.5;//fine per days for overdue books
 
-    public Loan(String l, Book b, String m, LocalDate bd,int ld) {
-        memberID = m;
-        loanID = l;
-        book = b;
-        borrowDate = bd;
-        loanDays = ld;
-        dueDate = bd.plusDays(ld); // Automatically calculate the return date based on the checkout date and the number of days.
-        returnDate = null;
-        fine = 0.0;// Haven't returned yet, so fine is 0.
 
-        if (m == null || m.trim().isEmpty()) {
-            throw new IllegalArgumentException("Member ID cannot be empty !");
-        }
-        if (l == null || l.trim().isEmpty()) {
-            throw new IllegalArgumentException("Loan ID cannot be empty!");
-        }
-        if (bd == null) {
-            throw new IllegalArgumentException("Borrow date cannot be null !");
-        }
-        if (b == null) {
-            throw new IllegalArgumentException("Book cannot be null !");
-        }
-        if (ld <= 0) {
-            throw new IllegalArgumentException("Loan days must be greater than 0.");
-        }
+public Loan(String l, Book b, String m, LocalDate bd, int ld) {
 
+    // Validate member ID
+    if (m == null || m.trim().isEmpty()) {
+        throw new IllegalArgumentException("Member ID cannot be empty!");
     }
+
+    // Validate loan ID
+    if (l == null || l.trim().isEmpty()) {
+        throw new IllegalArgumentException("Loan ID cannot be empty!");
+    }
+
+    // Validate borrow date
+    if (bd == null) {
+        throw new IllegalArgumentException("Borrow date cannot be null!");
+    }
+
+    // Validate book
+    if (b == null) {
+        throw new IllegalArgumentException("Book cannot be null!");
+    }
+
+    // Validate loan duration
+    if (ld <= 0) {
+        throw new IllegalArgumentException("Loan days must be greater than 0.");
+    }
+
+    // Assign attributes after validation
+    memberID = m;
+    loanID = l;
+    book = b;
+    borrowDate = bd;
+    loanDays = ld;
+    dueDate = bd.plusDays(ld);
+    returnDate = null;
+    fine = 0.0;
+}
 
     public String getMemberID() {
         return memberID;
@@ -125,7 +137,7 @@ public class Loan {
         }
 
         return "Loan ID: " + loanID
-                + "\nBook ID: " + book.getBookId()
+                + "\nBook ID: " + book.getBookID()
                 + "\nBook Title: " + book.getTitle()
                 + "\nMember ID: " + memberID
                 + "\nBorrow Date: " + borrowDate
