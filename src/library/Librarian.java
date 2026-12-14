@@ -1,5 +1,7 @@
 package library;
 
+import java.time.LocalDate;
+
 public class Librarian {
 
     // Attribute
@@ -13,11 +15,20 @@ public class Librarian {
         this.library = library;
     }
 
-    // Add new book into library
-    public void addBook(String bookId, String title, String author, String category) {
-        Book book = new Book(bookId, title, author, category);
-        library.addBook(book);
-    }
+
+ // Add new book into library
+    public void addBook(String bookId, String title,
+                     String author, String genre,
+                     String publisher, LocalDate publicationDate,
+                     double price, int stockQuantity) {
+
+    	Book book = new Book(bookId, title, author,
+                          	genre, publisher, publicationDate,
+                          	price, stockQuantity, 0);
+
+    	library.addBook(book);
+ }
+
 
     // Remove book by using book ID
     public void removeBook(String bookId) {
