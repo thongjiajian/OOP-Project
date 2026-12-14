@@ -24,7 +24,7 @@ public class Library {
 			System.out.println("Invalid book");
 			
 		// Check whether the book ID already exists
-		} else if (searchBook(book.getBookId()) != null) {
+		} else if (searchBook(book.getBookID()) != null) {
 			System.out.println("Book ID already exists");
 		} else {
 			// Store the book in the ArrayList
@@ -35,7 +35,7 @@ public class Library {
 	
 	public Book searchBook(String bookId) {
 		for (Book book : books) { //for every Book object inside books ArrayList, temp refer to that object as book first
-			if (book.getBookId().equals(bookId)) {
+			if (book.getBookID().equals(bookId)) {
 				return book;
 			}
 		}
@@ -58,7 +58,7 @@ public class Library {
 		}
 	}
 	
-	public void updateBook(String bookId, String title, String author, String category) {
+	public void updateBook(String bookId, String title, String author, String genre) {
 		Book book = searchBook(bookId);
 		
 		if (book == null) {
@@ -66,7 +66,7 @@ public class Library {
 		} else {
 			book.setTitle(title);
 			book.setAuthor(author);
-			book.setCategory(category);
+			book.setGenre(genre);
 			
 			System.out.println("Book updated successfully");
 		}
@@ -85,7 +85,7 @@ public class Library {
 	// Search for a member by ID
 	public Member searchMember(String memberId) {
 		for (Member member : members) { //member is array, members is object
-			if (member.getMemberID().equals(memberId)) {
+			if (member.getMemberId().equals(memberId)) {
 				return member;
 			}
 		}
@@ -99,7 +99,7 @@ public class Library {
 			System.out.println("Invalid member");
 			
 		// Check whether the member ID already exists
-		} else if (searchMember(member.getMemberID()) != null) {
+		} else if (searchMember(member.getMemberId()) != null) {
 			System.out.println("Member ID already exists");
 		} else {
 			// Store the member in the ArrayList
@@ -188,11 +188,11 @@ public class Library {
 			// Create a Loan object
 			Loan loan = new Loan(loanId, book, memberId, borrowDate, loanDays);
 			
-			// Store the loan
+			// Update the member's borrowed books and book quantity
+			member.borrowBook(book);
+
+			// Store the loan record
 			loans.add(loan);
-			
-			// Mark the book as unavailable
-			book.setAvailable(false);
 			
 			// Display confirmation
 			System.out.println("Book borrowed successfully");
@@ -200,34 +200,47 @@ public class Library {
 		}
 	}
 	
+
 	// Return a borrowed book
 	public void returnBook(String loanId) {
-		
-		// Search for the loan
-		Loan loan = searchLoan(loanId);
-		
-		// Check whether the loan exists
-		if (loan  == null) {
-			System.out.println("Loan not found");
-			
-		// Check whether the book is already returned
-		} else if (loan.isReturned()) {
-			System.out.println("Book already returned");
-		} else {
-			// Record the return date
-			loan.returnLoan(LocalDate.now());
-			
-			// Retrieve the Book object
-			Book book = loan.getBook();
-			
-			// Make the book available again
-			book.setAvailable(true);
-			
-			// Display confirmation and fine
-			System.out.println("Book returned successfully");
-			System.out.println("Fine: RM " + loan.getFine());
-		}
+
+	    // Search for the loan
+	    Loan loan = searchLoan(loanId);
+
+	    // Check whether the loan exists
+	    if (loan == null) {
+	        System.out.println("Loan not found");
+
+	    // Check whether the book is already returned
+	    } else if (loan.isReturned()) {
+	        System.out.println("Book already returned");
+
+	    } else {
+
+	        // Retrieve the Book object
+	        Book book = loan.getBook();
+
+	        // Retrieve the Member object
+	        Member member = searchMember(loan.getMemberID());
+
+	        // Check whether the member exists
+	        if (member == null) {
+	            System.out.println("Member not found");
+	            return;
+	        }
+
+	        // Update member's borrowed books and book quantity
+	        member.returnBook(book);
+
+	        // Record the return date
+	        loan.returnLoan(LocalDate.now());
+
+	        // Display confirmation and fine
+	        System.out.println("Book returned successfully");
+	        System.out.println("Fine: RM " + loan.getFine());
+	    }
 	}
+
 	
 	// Display all loan records
 	public void viewAllLoans() {
