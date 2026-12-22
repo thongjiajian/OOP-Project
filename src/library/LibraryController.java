@@ -8,11 +8,15 @@ public class LibraryController {
 	// Attributes
 	private final Library library;
 	private final Scanner input;
+	private final FileHandling fileHandling;
 	
 	// Constructor
 	public LibraryController() {
 		library = new Library();
 		input = new Scanner(System.in);
+		fileHandling = new FileHandling();
+		
+		fileHandling.initialiseFiles();
 	}
 	
 	// Start the programme
@@ -149,6 +153,7 @@ public class LibraryController {
 		
 		// Add book to library
 		library.addBook(book);
+		fileHandling.saveBooks(library.getBooks());
 	}
 	
 	//Search for a book using bookId
@@ -414,5 +419,5 @@ public class LibraryController {
 		} else {
 			System.out.println(loan);
 		}
-	}
+	}	
 }
