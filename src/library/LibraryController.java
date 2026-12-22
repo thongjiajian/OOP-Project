@@ -27,7 +27,7 @@ public class LibraryController {
 		int choice;
 		
 		do {
-			System.out.println("\nLibrary Management System");
+			System.out.println("Library Management System");
 			System.out.println("                         ");
 			System.out.println("1. Book Management");
 			System.out.println("2. Member Management");
@@ -88,15 +88,15 @@ public class LibraryController {
 					break;
 					
 				case 2:
-					System.out.println("Search Book");
+					searchBook();
 					break;
 				
 				case 3:
-					System.out.println("Update Book");
+					updateBook();
 					break;
 					
 				case 4:
-					System.out.println("Remove Book");
+					removeBook();
 					break;
 					
 				case 5:
@@ -149,5 +149,61 @@ public class LibraryController {
 		
 		// Add book to library
 		library.addBook(book);
+	}
+	
+	//Search for a book using bookId
+	public void searchBook() {
+		System.out.println("\nSearch Book\n");
+		
+		System.out.print("Enter Book ID: ");
+		String bookId = input.nextLine();
+		
+		// Search for the book
+		Book book = library.searchBook(bookId);
+		
+		// Check whether the book exists
+		if (book == null) {
+			System.out.println("Book not found!");
+		} else {
+			System.out.println(book);
+		}
+	}
+	
+	// Update existing book information
+	public void updateBook() {
+		System.out.println("\nUpdate Book\n");
+		
+		System.out.println("Enter Book ID: ");
+		String bookId = input.nextLine();
+		
+		// Check whether the book exists
+		Book book = library.searchBook(bookId);
+		
+		if (book == null) {
+			System.out.println("Book not found!");
+		} else {
+			System.out.print("Enter New Title: ");
+			String title = input.nextLine();
+			
+			System.out.print("Enter New Author: ");
+			String author = input.nextLine();
+			
+			System.out.print("Enter New Genre: ");
+			String genre = input.nextLine();
+			
+			// Update book information
+			library.updateBook(bookId, title, author, genre);
+		}
+	}
+	
+	// Remove an existing book
+	public void removeBook() {
+		System.out.println("\nRemove Book\n");
+		
+		System.out.print("Enter Book ID: ");
+		String bookId = input.nextLine();
+		
+		// Call the removeBook method in Library.java
+		library.removeBook(bookId);
 	}
 }
