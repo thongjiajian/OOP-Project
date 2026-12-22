@@ -46,11 +46,11 @@ public class LibraryController {
 					break;
 					
 				case 2:
-					System.out.println("\nMember Management");
+					memberMenu();
 					break;
 					
 				case 3:
-					System.out.println("\nLoan Management");
+					loanMenu();
 					break;
 				
 				case 0:
@@ -205,5 +205,147 @@ public class LibraryController {
 		
 		// Call the removeBook method in Library.java
 		library.removeBook(bookId);
+	}
+	
+	// Display member management menu
+	public void memberMenu () {
+		int choice;
+		
+		do {
+			System.out.println("\nMember Management\n");
+			System.out.println("1. Register Student Member");
+			System.out.println("2. Register Staff Member");
+			System.out.println("3. Search Member");
+			System.out.println("4. Remove Member");
+			System.out.println("5. View All Members");
+			System.out.println("0. Back to Main Menu");
+			
+			System.out.print("\nEnter your choice: ");
+			choice = input.nextInt();
+			input.nextLine();
+			
+			switch (choice) {
+			
+				case 1:
+					registerStudent();
+					break;
+					
+				case 2: 
+					registerStaff();
+					break;
+					
+				case 3:
+					searchMember();
+					break;
+					
+				case 4:
+					removeMember();
+					break;
+					
+				case 5:
+					library.viewAllMembers();
+					break;
+					
+				case 0:
+					System.out.println("Returning to Main Menu....");
+					break;
+					
+				default:
+					System.out.println("Invalid choice!");
+			}
+		} while (choice != 0);
+	}
+	
+	// Register a new student member
+	public void registerStudent() {
+		System.out.println("\nRegister Student Member\n");
+		
+		System.out.print("Enter Member ID: ");
+		String memberId = input.nextLine();
+		
+		System.out.print("Enter Member Name: ");
+		String memberName = input.nextLine();
+		
+		System.out.print("Enter Member Email: ");
+		String memberEmail = input.nextLine();
+		
+		// Create student member object
+		StudentMember student = new StudentMember(memberId, memberName, memberEmail);
+		
+		// Register student in library
+		library.registerMember(student);
+	}
+	
+	// Register a new staff member
+	public void registerStaff() {
+		System.out.println("\nRegister Staff Member\n");
+		
+		System.out.print("Enter Member ID: ");
+		String memberId = input.nextLine();
+		
+		System.out.print("Enter Member Name: ");
+		String memberName = input.nextLine();
+		
+		System.out.print("Enter Member Email: ");
+		String memberEmail = input.nextLine();
+		
+		// Create staff member object
+		StaffMember staff = new StaffMember(memberId, memberName, memberEmail);
+		
+		// Register staff in library
+		library.registerMember(staff);
+	}
+	
+	// Search for an existing member
+	public void searchMember() {
+		System.out.println("\nSearch Member\n");
+		
+		System.out.println("Enter Member ID: ");
+		String memberId = input.nextLine();
+		
+		// Search for member
+		Member member = library.searchMember(memberId);
+		
+		// Check whether member exists
+		if (member == null) {
+			System.out.println("Member not found!");
+		} else {
+			System.out.println(member);
+		}
+	}
+	
+	// Remove an existing member
+	public void removeMember() {
+		System.out.println("\nRemove Member\n");
+		
+		System.out.print("Enter Member ID: ");
+		String memberId = input.nextLine();
+		
+		// Remove member from library
+		library.removeMember(memberId);
+	}
+	
+	// Display Loan management menu
+	public void loanMenu() {
+		int choice;
+		
+		do {
+			System.out.println("\nLoan Management\n");
+			System.out.println("1. Borrow Book");
+			System.out.println("2. Return Book");
+			System.out.println("3. Search Loan");
+			System.out.println("4. View All Loans");
+			System.out.println("0. Back to Main Menu");
+			
+			System.out.println("\nEnter your choice: ");
+			choice = input.nextInt();
+			input.nextLine();
+			
+			switch (choice) {
+				
+				case 1:
+					S
+			}
+		}
 	}
 }
