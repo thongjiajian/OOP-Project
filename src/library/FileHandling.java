@@ -1,10 +1,8 @@
 package library;
 
-import java.io.File;
-import java.io.IOException;
-import java.io.FileWriter;
-import java.io.PrintWriter;
+import java.io.*;
 import java.util.ArrayList;
+import java.time.LocalDate;
 
 public class FileHandling {
 
@@ -49,5 +47,113 @@ public class FileHandling {
 		} catch (IOException e) {
 			System.out.println("Error saving book records");
 		}
+	}
+	
+	// Load book records from text file
+	public void loadBooks(Library library) {
+		try (BufferedReader reader = new BufferedReader(new FileReader(Book_File))) {
+			String line;
+			
+			while ((line = reader.readLine()) != null) {
+				String[] data = line.split("\\|", -1);
+				
+				Book book = new Book(data[0], data[1], data[2], data[3], data[4], LocalDate.parse(data[5]), Double.parseDouble(data[6]), Integer.parseInt(data[7]), Integer.parseInt(data[8]));
+				
+				library.getBooks().add(book);
+			}
+			
+		} catch (IOException e) {
+			System.out.println("Error loading book records.");
+		}
+	}
+	
+	// Save all member records into text file
+	public void saveMembers(ArrayList<Member> members) {
+		try (PrintWriter writer = new PrintWriter(new FileWriter(Member_File))) {
+			for (Member member : members) {
+				writer.println(member.getMemberId() + "|" + member.getMemberName() + "|" + member.getMemberEmail() + "|" + member.getMemberType());
+			}
+		} catch (IOException e) {
+			System.out.println("Error saving member records.");
+		}
+	}
+	
+	// Load member records from text file
+	public void loadMembers(Library library) {
+		try (BufferedReader reader = new BufferedReader(new FileReader(Member_File))) {
+			String line;
+			
+			while ((line = reader.readLine()) != null) {
+				String[] data = line.split("\\|", -1);
+				Member member;
+				
+				if (data[3].equals("Student")) {
+					member = new StudentMember(data[0], data[1], data[2]);
+				} else if (data[3].equals("Staff")) {
+					member = new StaffMember(data[0], data[1], data[2]);
+				} else {
+					continue;
+				}
+				
+				library.getMembers().add(member);
+			}
+		} catch (IOException e) {
+			System.out.println("Error loading member records.");
+		}
+	}
+	
+	// Save all loan records into text file
+	public void saveLoans(ArrayList<Loan> loans) {
+		try (PrintWriter writer = new PrintWriter (new FileWriter(Loan_File))) {
+			for (Loan loan : loans) {
+				writer.println(loan.getLoanID() + "|" + loan.getBook().getBookID() + "|" + loan.getMemberID() + "|" + loan.getBorrowDate() + "|" + loan.getLoanDays() + "|" + loan.getReturnDate() + "|" + loan.getFine());
+			}
+		} catch (IOException e) {
+			System.out.println("Error saving loan records.");
+		}
+	}
+	
+	// Load Loan records from text file
+	public void loadLoans(Library library) {
+		try (BufferedReader reader = new BufferedReader(new FileReader(Loan_File))) {
+			String line;
+			
+			while ((line = reader.readLine()) != null) {
+				String[] data = line.split("\\|", -1);
+				
+				Book book = library.searchBook(data[1]);
+				Member member = library.searchMember(data[2]);
+				
+				if (book == null || member == null) {
+					System.out.println("Missing book or member for loan: " + data[0]);
+					continue;
+				}
+				Loan loan = new Loan(data[0], book, data[2], LocalDate.parse(data[3]), Integer.parseInt(data[4]));
+				
+				if (!data[5].equals("null")) {
+					loan.returnLoan(LocalDate.parse(data[5]));
+				} else {
+					member.getBorrowedBooks().add(book);
+				}
+				
+				library.getLoans().add(loan);
+			}
+		} catch (IOException e) {
+			System.out.println("Error loading loan records.");
+		}
+	}
+	
+	// Save all system records
+	public void saveAll(Library library) {
+		saveBooks(library.getBooks());
+		saveMembers(library.getMembers());
+		saveLoans(library.getLoans());
+	}
+	
+	// Load all system records
+	public void loadAll(Library library) {
+		loadBooks(library);
+		loadMembers(library);
+		loadLoans(library);
 	}
 }
