@@ -21,6 +21,14 @@ public class Library {
 		return books;
 	}
 	
+	public ArrayList<Member> getMembers() {
+		return members;
+	}
+	
+	public ArrayList<Loan> getLoans() {
+		return loans;
+	}
+	
 	// Add new book
 	public void addBook(Book book) { //Book is data type, book is name
 		// Check whether the Book object is valid
