@@ -17,6 +17,7 @@ public class LibraryController {
 		fileHandling = new FileHandling();
 		
 		fileHandling.initialiseFiles();
+		fileHandling.loadAll(library);
 	}
 	
 	// Start the programme
@@ -58,6 +59,7 @@ public class LibraryController {
 					break;
 				
 				case 0:
+					fileHandling.saveAll(library);
 					System.out.println("Thank you so much!");
 					break;
 					
@@ -198,6 +200,7 @@ public class LibraryController {
 			
 			// Update book information
 			library.updateBook(bookId, title, author, genre);
+			fileHandling.saveBooks(library.getBooks());
 		}
 	}
 	
@@ -210,6 +213,7 @@ public class LibraryController {
 		
 		// Call the removeBook method in Library.java
 		library.removeBook(bookId);
+		fileHandling.saveBooks(library.getBooks());
 	}
 	
 	// Display member management menu
@@ -279,6 +283,8 @@ public class LibraryController {
 		
 		// Register student in library
 		library.registerMember(student);
+		
+		fileHandling.saveMembers(library.getMembers());
 	}
 	
 	// Register a new staff member
@@ -299,6 +305,8 @@ public class LibraryController {
 		
 		// Register staff in library
 		library.registerMember(staff);
+		
+		fileHandling.saveMembers(library.getMembers());
 	}
 	
 	// Search for an existing member
@@ -328,6 +336,7 @@ public class LibraryController {
 		
 		// Remove member from library
 		library.removeMember(memberId);
+		fileHandling.saveMembers(library.getMembers());
 	}
 	
 	// Display Loan management menu
@@ -390,6 +399,8 @@ public class LibraryController {
 		
 		// Process borrowing
 		library.borrowBook(loanId, bookId, memberId);
+		fileHandling.saveLoans(library.getLoans());
+		fileHandling.saveBooks(library.getBooks());
 	}
 	
 	// Allow a member to return a book
@@ -401,6 +412,8 @@ public class LibraryController {
 		
 		// Process book return
 		library.returnBook(loanId);
+		fileHandling.saveLoans(library.getLoans());
+		fileHandling.saveBooks(library.getBooks());
 	}
 	
 	// Search for an existing loan
