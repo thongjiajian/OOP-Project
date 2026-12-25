@@ -12,46 +12,27 @@ public class Loan {
     private LocalDate returnDate;
     private String memberID;
     public int loanDays;
-    private static final double DaylyFine = 0.5;//fine per days for overdue books
+    private final Member member;
 
-
-public Loan(String l, Book b, String m, LocalDate bd, int ld) {
-
-    // Validate member ID
-    if (m == null || m.trim().isEmpty()) {
-        throw new IllegalArgumentException("Member ID cannot be empty!");
+    public Loan(String l, Book b, Member m, LocalDate bd, int ld) {
+    	if (l == null || l.trim().isEmpty()) {
+    		throw new IllegalArgumentException("Invalid loan ID.");
+    	}
+    	
+    	if (b == null || m == null || bd == null || ld <= 0) {
+    		throw new IllegalArgumentException("Invalid loan details");
+    	}
+    	
+    	loanID = l;
+    	book = b;
+    	member = m;
+    	memberID = m.getMemberId();
+    	borrowDate = bd;
+    	loanDays = ld;
+    	dueDate = bd.plusDays(ld);
+    	returnDate = null;
+    	fine = 0.0;
     }
-
-    // Validate loan ID
-    if (l == null || l.trim().isEmpty()) {
-        throw new IllegalArgumentException("Loan ID cannot be empty!");
-    }
-
-    // Validate borrow date
-    if (bd == null) {
-        throw new IllegalArgumentException("Borrow date cannot be null!");
-    }
-
-    // Validate book
-    if (b == null) {
-        throw new IllegalArgumentException("Book cannot be null!");
-    }
-
-    // Validate loan duration
-    if (ld <= 0) {
-        throw new IllegalArgumentException("Loan days must be greater than 0.");
-    }
-
-    // Assign attributes after validation
-    memberID = m;
-    loanID = l;
-    book = b;
-    borrowDate = bd;
-    loanDays = ld;
-    dueDate = bd.plusDays(ld);
-    returnDate = null;
-    fine = 0.0;
-}
 
     public String getMemberID() {
         return memberID;
@@ -100,7 +81,7 @@ public Loan(String l, Book b, String m, LocalDate bd, int ld) {
 
     public double calculateFine(LocalDate currentDate) {
         long overdueDays = getOverdueDays(currentDate);
-        return overdueDays * DaylyFine;
+        return member.calculateFine(overdueDays);
     }// use to calculate the fine based on the overdue days
 
     public boolean isOverdue(LocalDate currentDate) {
