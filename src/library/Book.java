@@ -17,11 +17,11 @@ public class Book {
     private double price;
     // Status
     private int stockQuantity;
-    private int borrowedCount;
+    private int borrowed_books;
 
     // Main Constructor
     public Book(String bookId, String title, String author, String genre, String publisher, LocalDate publicationDate,
-            double price, int stockQuantity, int borrowedCount) {
+            double price, int stockQuantity, int borrowed_books) {
         if (bookId == null || bookId.isBlank())
 			throw new IllegalArgumentException("Book ID cannot be empty");
         this.bookId = bookId;
@@ -32,11 +32,11 @@ public class Book {
         setPublicationDate(publicationDate);
         setPrice(price);
         setStockQuantity(stockQuantity);
-        setBorrowedCount(borrowedCount);
+        setBorrowed_books(borrowed_books);
     }
 
     // Setters / Getters
-    public String getBookId() {
+    public String getBookID() {
 		return bookId;
 	}
     public String getTitle() {
@@ -93,46 +93,46 @@ public class Book {
     public void setStockQuantity(int stockQuantity) {
         if (stockQuantity < 0)
             throw new IllegalArgumentException("Stock Quantity cannot be negative");
-        else if (stockQuantity < borrowedCount) {
+        else if (stockQuantity < borrowed_books) {
             throw new IllegalArgumentException("Stock Quantity cannot be less than borrowed books");
         }
         this.stockQuantity = stockQuantity;
     }
-    public int getBorrowedCount() {
-        return borrowedCount;
+    public int getBorrowed_books() {
+        return borrowed_books;
     }
-    public void setBorrowedCount(int borrowedCount) {
-        if (borrowedCount < 0)
+    public void setBorrowed_books(int borrowed_books) {
+        if (borrowed_books < 0)
             throw new IllegalArgumentException("Borrowed Books cannot be negative");
-        else if (borrowedCount > stockQuantity) {
+        else if (borrowed_books > stockQuantity) {
             throw new IllegalArgumentException("Borrowed Books cannot be more than Stock Quantity");
         }
-        this.borrowedCount = borrowedCount;
+        this.borrowed_books = borrowed_books;
     }
 
     // Other Function
     public boolean isAvailable() {
-        return (getStockQuantity() - getBorrowedCount()) > 0;
+        return getStockQuantity() > getBorrowed_books();
     }
 
     public void borrowBook() {
         if (!isAvailable()) {
-            throw new IllegalStateException("No more books to borrow");
+            throw new IllegalArgumentException("No more books to borrow");
         }
-        setBorrowedCount(getBorrowedCount() + 1);
+        setBorrowed_books(getBorrowed_books() + 1);
     }
 
 	public void returnBook() {
-		if (getBorrowedCount() <= 0) {
-			throw new IllegalStateException("No books are borrowed"); //used when an operation is inappropriate for an object's current state
+		if (getBorrowed_books() <= 0) {
+			throw new IllegalArgumentException("No books are borrowed"); //used when an operation is inappropriate for an object's current state
 		}
-        setBorrowedCount(getBorrowedCount() - 1);
+        setBorrowed_books(getBorrowed_books() - 1);
 	}
 
     @Override
     public String toString() {
         return String.format("Book ID: %s\nTitle: %s\nAuthor: %s\nGenre: %s\nPublisher: %s\nPublicationDate: %s\nPrice: %.2f\nStock Quantity: %d\nBorrowed Books: %d\n", 
-        bookId, getTitle(), getAuthor(), getGenre(), getPublisher(), getPublicationDate(), getPrice(), getStockQuantity(), getBorrowedCount());
+        bookId, getTitle(), getAuthor(), getGenre(), getPublisher(), getPublicationDate(), getPrice(), getStockQuantity(), getBorrowed_books());
     }
 
     // public static void main(String[] args) {
