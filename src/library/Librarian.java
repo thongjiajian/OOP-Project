@@ -57,4 +57,19 @@ public class Librarian {
 
         library.registerMember(staff);
     }
+    
+    // Remove an existing member
+    public void removeMember(String memberId) {
+    	library.removeMember(memberId);
+    }
+    
+    // Process book borrowing
+    public void borrowBook(String loanId, String bookId, String memberId) {
+    	library.borrowBook(loanId, bookId, memberId);
+    }
+    
+    // Process book returning
+    public void returnBook(String loanId) {
+    	library.returnBook(loanId);
+    }
 }
