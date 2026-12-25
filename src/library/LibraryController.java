@@ -9,12 +9,14 @@ public class LibraryController {
 	private final Library library;
 	private final Scanner input;
 	private final FileHandling fileHandling;
+	private final Librarian librarian;
 	
 	// Constructor
 	public LibraryController() {
 		library = new Library();
 		input = new Scanner(System.in);
 		fileHandling = new FileHandling();
+		librarian = library.getLibrarian();
 		
 		fileHandling.initialiseFiles();
 		fileHandling.loadAll(library);
@@ -150,11 +152,8 @@ public class LibraryController {
 		int stockQuantity = input.nextInt();
 		input.nextLine();
 		
-		// Create Book object
-		Book book = new Book(bookId, title, author, genre, publisher, publicationDate, price, stockQuantity, 0);
-		
-		// Add book to library
-		library.addBook(book);
+		// Call librarian to add book
+		librarian.addBook(bookId, title, author, genre, publisher, publicationDate, price, stockQuantity);
 		fileHandling.saveBooks(library.getBooks());
 	}
 	
@@ -199,7 +198,7 @@ public class LibraryController {
 			String genre = input.nextLine();
 			
 			// Update book information
-			library.updateBook(bookId, title, author, genre);
+			librarian.updateBook(bookId, title, author, genre);
 			fileHandling.saveBooks(library.getBooks());
 		}
 	}
@@ -212,7 +211,7 @@ public class LibraryController {
 		String bookId = input.nextLine();
 		
 		// Call the removeBook method in Library.java
-		library.removeBook(bookId);
+		librarian.removeBook(bookId);
 		fileHandling.saveBooks(library.getBooks());
 	}
 	
@@ -278,11 +277,9 @@ public class LibraryController {
 		System.out.print("Enter Member Email: ");
 		String memberEmail = input.nextLine();
 		
-		// Create student member object
-		StudentMember student = new StudentMember(memberId, memberName, memberEmail);
 		
 		// Register student in library
-		library.registerMember(student);
+		librarian.registerStudent(memberId, memberName, memberEmail);
 		
 		fileHandling.saveMembers(library.getMembers());
 	}
@@ -300,11 +297,8 @@ public class LibraryController {
 		System.out.print("Enter Member Email: ");
 		String memberEmail = input.nextLine();
 		
-		// Create staff member object
-		StaffMember staff = new StaffMember(memberId, memberName, memberEmail);
-		
 		// Register staff in library
-		library.registerMember(staff);
+		librarian.registerStaff(memberId, memberName, memberEmail);
 		
 		fileHandling.saveMembers(library.getMembers());
 	}
@@ -335,7 +329,7 @@ public class LibraryController {
 		String memberId = input.nextLine();
 		
 		// Remove member from library
-		library.removeMember(memberId);
+		librarian.removeMember(memberId);
 		fileHandling.saveMembers(library.getMembers());
 	}
 	
@@ -398,7 +392,8 @@ public class LibraryController {
 		String memberId = input.nextLine();
 		
 		// Process borrowing
-		library.borrowBook(loanId, bookId, memberId);
+		librarian.borrowBook(loanId, bookId, memberId);
+		
 		fileHandling.saveLoans(library.getLoans());
 		fileHandling.saveBooks(library.getBooks());
 	}
@@ -411,7 +406,8 @@ public class LibraryController {
 		String loanId = input.nextLine();
 		
 		// Process book return
-		library.returnBook(loanId);
+		librarian.returnBook(loanId);
+		
 		fileHandling.saveLoans(library.getLoans());
 		fileHandling.saveBooks(library.getBooks());
 	}
