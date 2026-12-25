@@ -9,24 +9,45 @@ public class Library {
 	private final ArrayList<Book> books;
 	private final ArrayList<Member> members;
 	private final ArrayList<Loan> loans;
+	private final Librarian librarian;
 	
 	// Constructors
 	public Library() {
 		books = new ArrayList<Book>();
 		members = new ArrayList<Member>();
 		loans = new ArrayList<Loan>();
+		librarian = new Librarian(this); // this refers to current library object
 	}
 	
 	public ArrayList<Book> getBooks() {
-		return books;
+		return new ArrayList<>(books);
 	}
 	
 	public ArrayList<Member> getMembers() {
-		return members;
+		return new ArrayList<>(members);
 	}
 	
 	public ArrayList<Loan> getLoans() {
-		return loans;
+		return new ArrayList<>(loans);
+	}
+	
+	public Librarian getLibrarian() {
+		return librarian;
+	}
+	
+	// Restore book records from file
+	void restoreBook(Book book) {
+		books.add(book);
+	}
+	
+	// Restore member records from file
+	void restoreMember(Member member) {
+		members.add(member);
+	}
+	
+	// Restore loan records from file
+	void restoreLoan(Loan loan) {
+		loans.add(loan);
 	}
 	
 	// Add new book
@@ -61,8 +82,12 @@ public class Library {
 			System.out.println("Book not found");
 			
 		// Check whether the book is currently borrowed
-		} else if (!book.isAvailable()) {
+		} else if (book.getBorrowed_books() > 0) {
 			System.out.println("Cannot remove a borrowed book");
+		} else if (hasBookLoans(bookId)) {
+			
+			System.out.println("Cannot remove a book with loan history");
+			
 		} else {
 			// Remove the book from the ArrayList
 			books.remove(book);
@@ -130,9 +155,14 @@ public class Library {
 		// Check whether the member has active loans
 		} else if (countActiveLoans(memberId) > 0) {
 			System.out.println("Cannot remove member with active loans");
+		} else if (hasMemberLoans(memberId)) {
+			
+			System.out.println("Cannot remove member with loan history.");
+			
 		} else {
 			// Remove the member from the ArrayList
 			members.remove(member);
+			System.out.println("Member removed successfully.");
 		}
 	}
 	
@@ -169,6 +199,38 @@ public class Library {
 		return count;
 	}
 	
+	// Check whether a book has any loan records
+	public boolean hasBookLoans(String bookId) {
+		for (Loan loan : loans) {
+			if (loan.getBook().getBookID().equals(bookId)) {
+				return true;
+			}
+		}
+		
+		return false;
+	}
+	
+	// Check whether a member has any loan records
+	public boolean hasMemberLoans(String memberId) {
+		for (Loan loan : loans) {
+			if (loan.getMemberID().equals(memberId)) {
+				return true;
+			}
+		}
+		
+		return false;
+	}
+	
+	// Check whether a member already borrowed the book
+	public boolean hasActiveBookLoan(String bookId, String memberId) {
+		for (Loan loan : loans) {
+			if (loan.getBook().getBookID().equals(bookId) && loan.getMemberID().equals(memberId) && !loan.isReturned()) {
+				return true;
+			}
+		}
+		return false;
+	}
+	
 	// Borrow a book
 	public void borrowBook(String loanId, String bookId, String memberId) {
 		// Search for the member and book
@@ -187,10 +249,18 @@ public class Library {
 		} else if (searchLoan(loanId) != null) {
 			System.out.println("Loan ID already exists");
 			
+		} else if (hasActiveBookLoan(bookId, memberId)) {
+			System.out.println("Member has already borrowed this book");
+			
 		// Check borrowing limit
-		} else if (countActiveLoans(memberId) >= member.getBorrowingLimit()) {
+		} else if (countActiveLoans(memberId) >= member.getBorrowingLimit()) {			
+			System.out.println("Borrowing limit reached.");
+			
+		} else if (!book.isAvailable()) {			
 			System.out.println("Book is unavailable");
+			
 		} else {
+			
 			// Get today's date
 			LocalDate borrowDate = LocalDate.now(); //LocalDate.now() is retrieves today's date
 			
@@ -198,7 +268,7 @@ public class Library {
 			int loanDays = member.getLoanDuration();
 			
 			// Create a Loan object
-			Loan loan = new Loan(loanId, book, memberId, borrowDate, loanDays);
+			Loan loan = new Loan(loanId, book, member, borrowDate, loanDays);
 			
 			// Update the member's borrowed books and book quantity
 			member.borrowBook(book);
