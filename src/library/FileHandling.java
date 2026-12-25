@@ -59,7 +59,7 @@ public class FileHandling {
 				
 				Book book = new Book(data[0], data[1], data[2], data[3], data[4], LocalDate.parse(data[5]), Double.parseDouble(data[6]), Integer.parseInt(data[7]), Integer.parseInt(data[8]));
 				
-				library.getBooks().add(book);
+				library.restoreBook(book);
 			}
 			
 		} catch (IOException e) {
@@ -95,7 +95,7 @@ public class FileHandling {
 					continue;
 				}
 				
-				library.getMembers().add(member);
+				library.restoreMember(member);
 			}
 		} catch (IOException e) {
 			System.out.println("Error loading member records.");
@@ -128,7 +128,7 @@ public class FileHandling {
 					System.out.println("Missing book or member for loan: " + data[0]);
 					continue;
 				}
-				Loan loan = new Loan(data[0], book, data[2], LocalDate.parse(data[3]), Integer.parseInt(data[4]));
+				Loan loan = new Loan(data[0], book, member, LocalDate.parse(data[3]), Integer.parseInt(data[4]));
 				
 				if (!data[5].equals("null")) {
 					loan.returnLoan(LocalDate.parse(data[5]));
@@ -136,7 +136,7 @@ public class FileHandling {
 					member.getBorrowedBooks().add(book);
 				}
 				
-				library.getLoans().add(loan);
+				library.restoreLoan(loan);
 			}
 		} catch (IOException e) {
 			System.out.println("Error loading loan records.");
