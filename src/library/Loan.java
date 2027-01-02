@@ -2,6 +2,7 @@ package library;
 
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
+import java.util.ArrayList;
 
 public class Loan {
     private double fine;
@@ -106,25 +107,140 @@ public class Loan {
         this.fine = calculateFine(returnDate);
     }
 
-    @Override
-    public String toString() {
-        String status;
-        
-        if (isReturned()) {
-            status = "Returned on " + returnDate;
-        } 
-        else {
-            status = "Not returned yet [Due: " + dueDate + "]";
-        }
-
-        return "Loan ID: " + loanID
-                + "\nBook ID: " + book.getBookID()
-                + "\nBook Title: " + book.getTitle()
-                + "\nMember ID: " + memberID
-                + "\nBorrow Date: " + borrowDate
-                + "\nDue Date: " + dueDate
-                + "\nStatus: " + status
-                + "\nFine: RM " + fine;
+    // Restore saved return date and fine
+    void restoreReturnDetails(LocalDate savedReturnDate, double savedFine) {
+    	if (savedReturnDate == null || savedReturnDate.isBefore(borrowDate)) {
+    		throw new IllegalArgumentException("Invalid saved return date.");
+    	}
+    	
+    	if (!Double.isFinite(savedFine) || savedFine < 0) {
+    		throw new IllegalArgumentException("Invalid saved fine.");
+    	}
+    	returnDate = savedReturnDate;
+    	fine = savedFine;
     }
 
+ // Process book borrowing
+    public static void borrowBook(InputHelper inputHelper,
+            Librarian librarian, Library library,
+            FileHandling fileHandling) {
+
+        System.out.println("\nBorrow Book\n");
+
+        String loanId = inputHelper.readText("Enter Loan ID: ");
+        String bookId = inputHelper.readText("Enter Book ID: ");
+        String memberId = inputHelper.readText("Enter Member ID: ");
+
+        try {
+            librarian.borrowBook(loanId, bookId, memberId);
+
+            fileHandling.saveLoans(library.getLoans());
+            fileHandling.saveBooks(library.getBooks());
+
+            System.out.println("\nBook borrowed successfully!");
+            System.out.println(library.searchLoan(loanId));
+
+        } catch (IllegalArgumentException | IllegalStateException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+    }
+    
+ // Process book returning
+    public static void returnBook(InputHelper inputHelper,
+            Librarian librarian, Library library,
+            FileHandling fileHandling) {
+
+        System.out.println("\nReturn Book\n");
+
+        String loanId = inputHelper.readText("Enter Loan ID: ");
+
+        try {
+            librarian.returnBook(loanId);
+
+            fileHandling.saveLoans(library.getLoans());
+            fileHandling.saveBooks(library.getBooks());
+
+            System.out.println("\nBook returned successfully!");
+            System.out.println(library.searchLoan(loanId));
+
+        } catch (IllegalArgumentException | IllegalStateException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+    }
+    
+ // Search for an existing loan
+    public static void searchLoan(InputHelper inputHelper,
+            Library library) {
+
+        System.out.println("\nSearch Loan\n");
+
+        String loanId = inputHelper.readText("Enter Loan ID: ");
+
+        Loan loan = library.searchLoan(loanId);
+
+        if (loan == null) {
+            System.out.println("Loan not found!");
+        } else {
+            System.out.println(loan);
+        }
+    }
+    
+ // Display all loan records
+    public static void viewAllLoans(Library library) {
+
+        System.out.println("\nView All Loans\n");
+
+        ArrayList<Loan> loans = library.getLoans();
+
+        if (loans.isEmpty()) {
+            System.out.println("No loan records found.");
+        } else {
+            System.out.println("Total loans: " + loans.size());
+
+            for (Loan loan : loans) {
+                System.out.println(loan);
+            }
+        }
+    }
+    
+    public String getStatus() {
+        if (isReturned()) {
+            return "Returned";
+        }
+
+        if (isOverdue(LocalDate.now())) {
+            return "Overdue";
+        }
+
+        return "Borrowed";
+    }
+    
+    @Override
+    public String toString() {
+        return String.format(
+            "========================================\n" +
+            "              LOAN DETAILS\n" +
+            "========================================\n" +
+            "%-18s: %s\n" +
+            "%-18s: %s\n" +
+            "%-18s: %s\n" +
+            "%-18s: %s\n" +
+            "%-18s: %s\n" +
+            "%-18s: %s\n" +
+            "%-18s: %s\n" +
+            "%-18s: %s\n" +
+            "%-18s: RM %.2f\n" +
+            "========================================\n",
+            "Loan ID", loanID,
+            "Book ID", book.getBookID(),
+            "Book Title", book.getTitle(),
+            "Member ID", memberID,
+            "Borrow Date", borrowDate,
+            "Due Date", dueDate,
+            "Return Date", returnDate == null ? "-" : returnDate,
+            "Status", getStatus(),
+            isReturned() ? "Fine" : "Estimated Fine",
+            isReturned() ? fine : calculateFine(LocalDate.now())
+        );
+    }
 }

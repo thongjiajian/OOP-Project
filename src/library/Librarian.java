@@ -39,9 +39,13 @@ public class Librarian {
         library.removeBook(bookId);
     }
 
-    // Update book details
-    public void updateBook(String bookId, String title, String author, String category) {
-        library.updateBook(bookId, title, author, category);
+ // Update book information
+    public void updateBook(String bookId, String title, String author,
+            String genre, String publisher, LocalDate publicationDate,
+            double price, int stockQuantity) {
+
+        library.updateBook(bookId, title, author, genre,
+                publisher, publicationDate, price, stockQuantity);
     }
 
     // Register new student member
